@@ -14,4 +14,5 @@ Route::prefix('units')->name('units.')->group(function () {
     Route::get('/create', [UnitController::class, 'create'])->name('create');
     Route::get('/edit', [UnitController::class, 'edit'])->name('edit');
     Route::get('/{a}', [UnitController::class, 'show'])->name('show');
+    Route::get('/answer/{a}', [UnitController::class, 'answer'])->name('answer');
 });
