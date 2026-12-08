@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UnitController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\FavoriteController;
 
 Route::get('/', function () {
     return view('units.index');
@@ -15,4 +16,8 @@ Route::prefix('units')->name('units.')->group(function () {
     Route::get('/edit', [UnitController::class, 'edit'])->name('edit');
     Route::get('/{a}', [UnitController::class, 'show'])->name('show');
     Route::get('/answer/{a}', [UnitController::class, 'answer'])->name('answer');
+    Route::get('/result/{a}', [UnitController::class, 'result'])->name('result');
+});
+Route::prefix('favorites')->name('favorites.')->group(function () {
+    Route::get('/', [FavoriteController::class, 'index'])->name('index');
 });

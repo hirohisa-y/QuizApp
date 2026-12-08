@@ -67,4 +67,9 @@ class UnitController extends Controller
     {
         return view('units.answer');
     }
+
+    public function result(Unit $unit)
+    {
+        return view('units.result');
+    }
 }
