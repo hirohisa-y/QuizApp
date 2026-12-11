@@ -5,6 +5,7 @@ use App\Http\Controllers\UnitController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
     return view('units.index');
@@ -20,4 +21,7 @@ Route::prefix('units')->name('units.')->group(function () {
 });
 Route::prefix('favorites')->name('favorites.')->group(function () {
     Route::get('/', [FavoriteController::class, 'index'])->name('index');
+});
+Route::prefix('users')->name('users.')->group(function () {
+    Route::get('/{a}', [UserController::class, 'show'])->name('show');
 });
